@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+:root {
+  --bc-bg: #ffffff;
+  --bc-surface: #f7f7f5;
+  --bc-ink: #111111;
+  --bc-muted: rgba(17, 17, 17, 0.58);
+  --bc-line: rgba(17, 17, 17, 0.12);
+  --bc-line-strong: rgba(17, 17, 17, 0.28);
+
+  --bc-spine-width: 50px;
+  --bc-cover-width: 248px;
+  --bc-info-width: 318px;
+  --bc-panel-gap: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bc-bg);
+  color: var(--bc-ink);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-meta {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   time&space Book Corner Inspired Interactive Shelf Styles
+   ========================================================= */
+
+.bc-shelf-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 446px;
+  padding: 18px 4px 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--bc-line);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 17, 17, 0.22) transparent;
+}
+
+.bc-shelf-track::-webkit-scrollbar {
+  height: 5px;
+}
+
+.bc-shelf-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bc-shelf-track::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.18);
+}
+
+.bc-book {
+  --open-width: calc(var(--bc-cover-width) + var(--bc-info-width) + var(--bc-panel-gap));
+  --inner-width: calc(var(--spine-w, var(--bc-spine-width)) + var(--open-width));
+
+  position: relative;
+  z-index: 1;
+  flex: 0 0 var(--spine-w, var(--bc-spine-width));
+  width: var(--spine-w, var(--bc-spine-width));
+  height: var(--book-h, 380px);
+  margin-right: 4px;
+  overflow: hidden;
+  user-select: none;
+  transition:
+    flex-basis 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms ease;
+}
+
+.bc-book:last-child {
+  margin-right: 0;
+}
+
+.bc-book.is-open {
+  z-index: 20;
+  flex-basis: var(--open-width);
+  width: var(--open-width);
+}
+
+.bc-book__inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns:
+    var(--spine-w, var(--bc-spine-width))
+    var(--bc-cover-width)
+    var(--bc-info-width)
+    var(--bc-panel-gap);
+  width: var(--inner-width);
+  height: 100%;
+  background: #ffffff;
+  transform: translateX(0);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bc-book.is-open .bc-book__inner {
+  transform: translateX(calc(-1 * var(--spine-w, var(--bc-spine-width))));
+}
+
+.bc-book__spine {
+  position: relative;
+  z-index: 3;
+  width: var(--spine-w, var(--bc-spine-width));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 6px;
+  border-right: 1px solid rgba(17, 17, 17, 0.14);
+  cursor: pointer;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.bc-book.is-open .bc-book__spine {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 0s linear 150ms;
+}
+
+.bc-book__spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  max-height: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-book__cover-wrapper {
+  position: relative;
+  width: var(--bc-cover-width);
+  height: 100%;
+  transform-origin: left center;
+  transform: perspective(1100px) rotateY(-88deg);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid var(--bc-line);
+}
+
+.bc-book.is-open .bc-book__cover-wrapper {
+  transform: perspective(1100px) rotateY(0deg);
+}
+
+.bc-book__information {
+  position: relative;
+  width: var(--bc-info-width);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-top: 1px solid var(--bc-line);
+  border-right: 1px solid var(--bc-line);
+  border-bottom: 1px solid var(--bc-line);
+  background: #ffffff;
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition:
+    opacity 300ms ease 160ms,
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  scrollbar-width: thin;
+  scrollbar-color: #111111 transparent;
+}
+
+.bc-book.is-open .bc-book__information {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Mobile fallback: opened book turns into clean stacked card */
+@media (max-width: 720px) {
+  .bc-shelf-track {
+    min-height: 350px;
+  }
+
+  .bc-book {
+    height: min(calc(var(--book-h, 380px) * 0.78), 320px);
+  }
+
+  .bc-book.is-open {
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .bc-book.is-open .bc-book__inner {
+    position: relative;
+    inset: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 260px auto;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .bc-book.is-open .bc-book__spine {
+    display: none;
+  }
+
+  .bc-book.is-open .bc-book__cover-wrapper {
+    width: 100%;
+    height: 260px;
+    transform: none;
+  }
+
+  .bc-book.is-open .bc-book__information {
+    width: 100%;
+    height: auto;
+    border-left: 1px solid var(--bc-line);
+    border-top: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
